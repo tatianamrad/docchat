@@ -213,8 +213,7 @@ app.get('/api/documents', requireLogin, async (req, res) => {
 
 // serve the built React site — hand out the files in client/dist (index.html, JS, CSS) as-is
 app.use(express.static(path.join(process.cwd(), '../client/dist'))); // process.cwd() is server/, so ../client/dist
-// catch-all: any request that didn't match an /api route above gets the React app's
-index.html
+// catch-all: any request that didn't match an /api route above gets the React app's index.html
 app.use((req, res) => // runs LAST, so API routes win
  res.sendFile(path.join(process.cwd(), '../client/dist/index.html')) // let React handle the in-app routing
 );
